@@ -1,0 +1,30 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: maker-checker
+model_api: google-cloud/gpt-oss-120b
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+# COMPACT_AT_TOKENS: gpt-oss 120B's window is 131,072 tokens; compact at 90,000 to leave room for a 32,000-token reply.
+# MAX_TASK_TOKENS: weighted tokens one task may use before the worker wraps up (cached input counts a tenth).
+# REVIEW: "1" runs the review and at most one fix round after the worker; "0" runs the worker alone.
+# VERIFY_FIX (default "1"): after a fix round a second reviewer answers KEEP or REVERT; "0" skips that look.
+# HARNESS_BIND: taskbridge listens on loopback unless told otherwise; the evaluator reaches this container by network.
+env:
+  HARNESS_BIND: "0.0.0.0"
+  COMPACT_AT_TOKENS: "90000"
+  MAX_TASK_TOKENS: "8000000"
+  REVIEW: "1"

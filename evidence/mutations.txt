@@ -1,0 +1,23 @@
+caught  reviewer's changes are not put back -> unit: tests/test_security.py::test_what_a_reviewer_changes_is_put_back - ass...
+caught  rollback does not restore -> unit: tests/test_security.py::test_fix_that_fails_or_harms_is_rolled_back[exception]
+caught  a status label is appended to the answer -> unit: tests/test_security.py::test_no_usable_verdict_sends_nothing_back_and_the_answer_st
+caught  odd usage raises -> unit: tests/test_security.py::test_odd_usage_is_clamped_and_never_ends_the_task[values2-2
+caught  calls of a stopped turn run -> unit: tests/test_security.py::test_calls_of_a_stopped_turn_are_not_run_and_the_task_goes_
+caught  created files survive a restore -> unit: tests/test_checks.py::test_regression_snapshot_and_restore - Assertion...
+caught  in-container copy is not checked before use -> unit: tests/test_checks.py::test_snapshot_sizes_under_the_protocol_limits - ...
+caught  REVERT is ignored -> unit: tests/test_security.py::test_fix_that_fails_or_harms_is_rolled_back[second_says_rev
+caught  any open gap reverts the fix (v0.3 rule) -> unit: tests/test_security.py::test_fix_that_does_no_harm_is_kept[no_verdict]
+caught  reviewer keeps a shell without a snapshot -> unit: tests/test_security.py::test_reviewer_has_a_shell_only_while_a_snapshot_is_held
+caught  fix runs without a snapshot -> unit: tests/test_security.py::test_reviewer_has_a_shell_only_while_a_snapshot_is_held
+caught  tool allowlist is not enforced -> unit: tests/test_security.py::test_readonly_dispatch_enforced - assert "erro...
+caught  links are followed on restore -> unit: tests/test_checks.py::test_links_are_never_followed_after_the_first_look
+caught  a too-large folder is hashed before it is refused -> unit: tests/test_attacks.py::test_a_large_working_folder_is_refused_before_it_is_hashed
+caught  strays are removed one page only -> unit: tests/test_attacks.py::test_many_scratch_files_do_not_block_the_restore
+caught  only the bare word PASS is a pass -> unit: tests/test_attacks.py::test_a_decorated_pass_is_not_sent_back_as_a_gap[I recomputed
+caught  only the last line may carry KEEP or REVERT -> unit: tests/test_attacks.py::test_keep_and_revert_are_read_through_formatting[REVERT\n\nT
+caught  the harness's own copies count as strays -> unit: tests/test_attacks.py::test_the_harness_own_scratch_under_a_watched_folder_is_not_r
+caught  a folder in a file's place blocks the restore -> unit: tests/test_attacks.py::test_a_folder_put_where_a_file_was_is_cleared
+caught  pipes are not removed -> unit: tests/test_attacks.py::test_a_pipe_or_socket_left_behind_is_removed - ...
+caught  the fix round keeps no time for a rollback -> unit: tests/test_attacks.py::test_the_fix_round_leaves_time_for_a_rollback
+caught  tool arguments are logged -> unit: tests/test_security.py::test_no_tool_arguments_in_logs - assert False
+22 of 22 mutations caught

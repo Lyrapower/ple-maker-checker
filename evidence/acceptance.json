@@ -1,0 +1,10 @@
+{
+  "version": "0.5",
+  "status": "NOT_YET_ACCEPTED",
+  "local_tests": {"unit": 100, "scripted_transport_e2e": 18, "mutations_caught": "22 of 22", "kit_validate": "ok"},
+  "self_attack_on_v0.4": {"weaknesses_found": 8, "cases_seen_red_before_fix": 14},
+  "real_model": "NOT_RUN",
+  "docker_kit_build_and_check": "NOT_RUN",
+  "mcp_tasks": "NOT_RUN",
+  "two_tasks_in_one_process": "NOT_RUN"
+}
