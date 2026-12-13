@@ -152,3 +152,28 @@ def test_the_fix_round_leaves_time_for_a_rollback(tmp_path, monkeypatch):
     p.write_text('{"a":1}'); w = Timed()
     s, result = review(tmp_path, monkeypatch, [('1. wrong a', 1, None)], w)
     assert w.resumed == 0 and result == 'original' and 'fix: NOT RUN' in s.log_text()
+
+
+@pytest.mark.parametrize("heading", ["Verification notes", "PASS on the first subtotal", "UNKNOWN scope"])
+def test_numbered_gap_survives_header_and_trailing_pass(tmp_path, monkeypatch, heading):
+    p = tmp_path / "a.json"
+    p.write_text('{"a":1}')
+    w = Worker(lambda: p.write_text('{"a":2}'))
+    verdict = heading + "\n1. total is 1, required 2.\nPASS"
+    s, result = review(tmp_path, monkeypatch, [(verdict, 1, None), ("KEEP", 1, None)], w)
+    assert w.resumed == 1 and result == "fixed" and p.read_text() == '{"a":2}', s.logs
+
+
+def test_fix_exception_restores_worker_margin(tmp_path, monkeypatch):
+    p = tmp_path / "a.json"
+    p.write_text('{"a":1}')
+
+    def broken_fix():
+        p.write_text('{"a":9}')
+        raise RuntimeError("synthetic interruption")
+
+    worker = Worker(broken_fix)
+    worker.finish_margin = 47
+    s, result = review(tmp_path, monkeypatch, [("1. wrong total", 1, None)], worker)
+    assert worker.finish_margin == 47
+    assert result == "original" and p.read_text() == '{"a":1}', s.logs
