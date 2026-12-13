@@ -2139,11 +2139,16 @@ def _bare(line: str) -> str:
   return re.sub(r"^(?:final\s+)?(?:verdict|answer|result|decision)\s*[:\u2014-]\s*", "", line, flags=re.I).strip()
 
 
+def has_numbered_gaps(verdict: str) -> bool:
+  """A numbered finding still counts after a heading or a summary line."""
+  return any(re.match(r"^\d+[.)]\s*\S", _bare(line)) for line in verdict.splitlines())
+
+
 def is_pass(verdict: str) -> bool:
   """Whether a review says PASS and nothing else: the whole answer, or its last line after the reasoning."""
   lines = [_bare(x) for x in verdict.strip().splitlines() if _bare(x)]
   return bool(lines) and re.fullmatch(r"pass[.!]?", lines[-1], flags=re.I) is not None and (
-      len(lines) == 1 or not re.match(r"\d+[.)]", lines[0])
+      not has_numbered_gaps(verdict)
   )
 
 
@@ -2250,7 +2255,10 @@ async def review_and_fix(
         else "review: PASS WITHOUT ANY READ; counts as not reviewed"
     )
     return summary
-  if not verdict or _bare(verdict.splitlines()[0]).upper().startswith(("PASS", "UNKNOWN")) or not reviewer.successful_reads:
+  if not verdict or not reviewer.successful_reads or (
+      not has_numbered_gaps(verdict)
+      and _bare(verdict.splitlines()[0]).upper().startswith(("PASS", "UNKNOWN"))
+  ):
     await session.log("review: NO USABLE VERDICT (empty, unknown, or nothing was read); nothing sent back")
     return summary
 
@@ -2281,7 +2289,8 @@ async def review_and_fix(
     if isinstance(exc, (taskbridge.Cancelled, asyncio.CancelledError)) or not isinstance(exc, Exception):
       raise
     return summary
-  worker.finish_margin = margin
+  finally:
+    worker.finish_margin = margin
   after = await checks.preflight(session, paths)
   worse = checks.regressions(before, after)
   if worse:

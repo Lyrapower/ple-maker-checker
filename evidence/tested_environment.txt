@@ -1,4 +1,4 @@
-Python 3.13.18, Linux x86-64, cloud sandbox (2 CPU), 2026-12-09
+Python 3.12.16, Linux x86-64, 2026-12-12 Pacific
 ezdxf==1.4.5
 ifcopenshell==0.9.0.post1
 openai==3.26.1
@@ -6,4 +6,5 @@ pillow==12.2.0
 pymupdf==2.2
 pytest==9.2.0
 websockets==15.0.1
-kit: google-research/ple @ 5cf736f (python -m kit validate: ok)
+Command: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -B run_all.py --release
+Official kit validation was recorded on 2026-12-09 for the previous revision only.
