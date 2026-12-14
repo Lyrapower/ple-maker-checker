@@ -2140,8 +2140,11 @@ def _bare(line: str) -> str:
 
 
 def has_numbered_gaps(verdict: str) -> bool:
-  """A numbered finding still counts after a heading or a summary line."""
-  return any(re.match(r"^\d+[.)]\s*\S", _bare(line)) for line in verdict.splitlines())
+  """A numbered finding still counts after a heading or a summary line.
+
+  A line that opens with a decimal number ("3.5 MB", "1234.56 matches") is prose about a value and does not count as a list item.
+  """
+  return any(re.match(r"^\d+[.)](?!\d)\s*\S", _bare(line)) for line in verdict.splitlines())
 
 
 def is_pass(verdict: str) -> bool:

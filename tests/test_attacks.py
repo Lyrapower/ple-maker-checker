@@ -164,6 +164,25 @@ def test_numbered_gap_survives_header_and_trailing_pass(tmp_path, monkeypatch, h
     assert w.resumed == 1 and result == "fixed" and p.read_text() == '{"a":2}', s.logs
 
 
+@pytest.mark.parametrize("line", ["1234.56 matches the invoice total.", "3.5 MB file opens and has 12 pages.",
+                                  "2026.12 report is present."])
+def test_line_opening_with_a_decimal_is_not_a_finding(tmp_path, monkeypatch, line):
+    """A reviewer that reasons about a value and then says PASS did pass: no fix round, files untouched."""
+    p = tmp_path / "a.json"
+    p.write_text('{"a":1}')
+    w = Worker(lambda: p.write_text('{"a":2}'))
+    verdict = "Checked the deliverable.\n" + line + "\nPASS"
+    assert serve.is_pass(verdict) and not serve.has_numbered_gaps(verdict)
+    s, result = review(tmp_path, monkeypatch, [(verdict, 1, None)], w)
+    assert w.resumed == 0 and result == "original" and p.read_text() == '{"a":1}', s.logs
+
+
+@pytest.mark.parametrize("item", ["1. total is 1, required 2.", "1) total is 1, required 2.", "1.total is 1, required 2.",
+                                  "12. total is 1, required 2."])
+def test_list_item_forms_still_count_as_findings(item):
+    assert serve.has_numbered_gaps("Notes\n" + item + "\nPASS") and not serve.is_pass("Notes\n" + item + "\nPASS")
+
+
 def test_fix_exception_restores_worker_margin(tmp_path, monkeypatch):
     p = tmp_path / "a.json"
     p.write_text('{"a":1}')

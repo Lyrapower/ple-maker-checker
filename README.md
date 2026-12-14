@@ -83,9 +83,10 @@ uv venv .venv && uv pip install --python .venv/bin/python -r requirements-dev.tx
   mutation in `evidence/mutations.txt`.
 - `evidence/mutations.txt`: 22 deliberate breaks of the rules above, each caught by a test (`tests/mutations.py`).
 
-## Local regression checks (Python 3.12.16, Linux x86-64, 2026-12-12)
+## Local regression checks (Python 3.13.18, Linux x86-64, 2026-12-13)
 
-- All 104 unit checks and 18 scripted WebSocket scenarios ran successfully. A numbered finding after a heading
+- All 111 unit checks and 18 scripted WebSocket scenarios ran successfully. A line that opens with a decimal number
+  ("3.5 MB", "1234.56 matches") no longer counts as a numbered finding. A numbered finding after a heading
   still requires review, even if the last line says `PASS`. A failed repair now restores the worker's time reserve.
 - The official kit validation below is a historical result. The updated code has not run against that kit.
 

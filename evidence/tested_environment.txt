@@ -1,4 +1,4 @@
-Python 3.12.16, Linux x86-64, 2026-12-12 Pacific
+Python 3.13.18, Linux x86-64, 2026-12-13 Pacific
 ezdxf==1.4.5
 ifcopenshell==0.9.0.post1
 openai==3.26.1
