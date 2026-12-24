@@ -4,6 +4,10 @@
 
 A local harness for the PLE benchmark that snapshots the worker's deliverables, checks a repair against the original and can restore the saved files when the repair is rejected.
 
+[![Snapshot, compare and restore on REVERT](docs/walkthrough.gif)](evidence/mutations.txt)
+
+[Inspect the rollback tests](tests/test_security.py) · [See all 22 recorded mutations](evidence/mutations.txt)
+
 | Scenario | What the harness tests |
 | --- | --- |
 | Reviewer edits a deliverable during a review | Restore the saved files. |
