@@ -1,4 +1,14 @@
-# maker-checker (v0.5, 2026-12-09)
+# Maker–Checker
+
+**What if the agent’s fix makes the deliverable worse?**
+
+This PLE benchmark harness snapshots the output, lets the worker try one fix, then asks a fresh reviewer to compare both versions. A REVERT restores the original files and removes files the fix added.
+
+[Inspect the rollback tests](tests/test_security.py) · [See the 22 mutation results](evidence/mutations.txt) · [Run locally](#run-the-tests)
+
+**NOT YET ACCEPTED** for real models, the official Docker kit and MCP tasks. [Recorded scope](evidence/acceptance.json)
+
+## How v0.5 works
 
 A harness for the PLE benchmark. One model plays two parts:
 
