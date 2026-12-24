@@ -1,16 +1,26 @@
-# Maker–Checker
+# Maker Checker
 
-**What if the agent’s fix makes the deliverable worse?**
+**An AI reviewer finds a bug. What if its fix makes things worse?**
 
-This PLE benchmark harness snapshots the output, lets the worker try one fix, then asks a fresh reviewer to compare both versions. A REVERT restores the original files and removes files the fix added.
+A local harness for the PLE benchmark that snapshots the worker's deliverables, checks a repair against the original and can restore the saved files when the repair is rejected.
 
-[Inspect the rollback tests](tests/test_security.py) · [See the 22 mutation results](evidence/mutations.txt) · [Run locally](#run-the-tests)
+[![Snapshot, compare and restore on REVERT](docs/walkthrough.gif)](evidence/mutations.txt)
 
-**NOT YET ACCEPTED** for real models, the official Docker kit and MCP tasks. [Recorded scope](evidence/acceptance.json)
+[Inspect the rollback tests](tests/test_security.py) · [See all 22 recorded mutations](evidence/mutations.txt)
 
-## How v0.5 works
+| Scenario | What the harness tests |
+| --- | --- |
+| Reviewer edits a deliverable during a review | Restore the saved files. |
+| Repair produces syntactically valid data with a wrong number | The second reviewer can reject the repair; restore the previous files. |
+| Repair creates a missing deliverable | Keep the result when the review accepts it. |
 
-A harness for the PLE benchmark. One model plays two parts:
+**[Run the local tests](#run-the-tests)** · No model key or Docker required for the scripted local regression suite. The real-model score impact, official current kit run and isolation limits remain [not verified](#not-run).
+
+The existing [December 13 local regression results](#local-regression-checks-python-31318-linux-x86-64-2026-12-13) report 111 unit checks and 18 scripted WebSocket scenarios. See the [recorded acceptance report](evidence/acceptance.json): **NOT_YET_ACCEPTED** for the full benchmark. This is evidence from the local harness, not a claim of benchmark score improvement.
+
+## How it works
+
+One model plays two parts:
 
 1. **Worker**: the kit's agent loop (bash, file tools, the task's MCP tools) with readers for PDF, DXF and IFC files.
 2. **Reviewer**: a new context with the task text, the worker's summary and a file check. It recomputes the hard
