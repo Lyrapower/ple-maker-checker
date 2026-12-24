@@ -12,7 +12,7 @@ A local harness for the PLE benchmark that snapshots the worker's deliverables, 
 
 **[Run the local tests](#run-the-tests)** · No model key or Docker required for the scripted local regression suite. The real-model score impact, official current kit run and isolation limits remain [not verified](#not-run).
 
-The existing [December 13 local regression results](#local-regression-checks-python-31318-linux-x86-64-2026-12-13) report 111 unit checks and 18 scripted WebSocket scenarios. This is evidence from the local harness, not a claim of benchmark score improvement.
+The existing [December 13 local regression results](#local-regression-checks-python-31318-linux-x86-64-2026-12-13) report 111 unit checks and 18 scripted WebSocket scenarios. See the [recorded acceptance report](evidence/acceptance.json): **NOT_YET_ACCEPTED** for the full benchmark. This is evidence from the local harness, not a claim of benchmark score improvement.
 
 ## How it works
 
